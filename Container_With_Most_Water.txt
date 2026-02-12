@@ -1,0 +1,35 @@
+class Solution {
+    public int maxArea(int[] height) {
+       // here we have to compare to heights and in that two heights water fill till small height so we have to take min element in both 
+       // ex: take 1 and 8  the water fills till 1 percent in 8 
+       //     take 8 and 7 the water fills till 7 percent in 8
+       // for finding width we have to remove j-i it give their positions like      for taking 8 and 7 we start with zero  - 8th place is 1 and 7th place is 8 then the width is 8-1 means 7 from 8 to reach 7 it take 7 steps so remove before elements in ith position 
+ // TC- O(N)
+
+ int l=0;
+ int r=height.length-1;
+ int max=0;
+ while(l<=r){
+    int area=Math.min(height[l],height[r])*(r-l);
+max=Math.max(area, max);
+if(height[l]<height[r]){
+    l++;
+}
+else{
+    r--;
+}
+ }
+return max;
+    }
+}
+//O(n2)
+//  int n=height.length;
+//         int max=-1;
+//         for(int i=0;i<n;i++){
+//             for(int j=i+1;j<n;j++){
+//                int min=Math.min(height[i],height[j]);
+//                int width=j-i;
+//                max=Math.max( max,min*width);
+//             }
+//         }
+//         return max;
